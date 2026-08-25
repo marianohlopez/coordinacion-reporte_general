@@ -118,24 +118,24 @@ def extract_prest_sin_pa(cursor):
 def extract_informes(cursor):
   query = """ 
     SELECT 
-        CONCAT(c.coordi_apellido, ', ', c.coordi_nombre) AS nombre_coordi,
-        CONCAT(p.alumno_apellido, ', ', p.alumno_nombre) AS nombre_alumno,
-        p.alumno_dni,
-        COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Informe Inicial - ADMISIÓN" THEN i.alumnoinforme_id END) AS inf_admision,
-        COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Conformidad de PA" THEN i.alumnoinforme_id END) AS conf_pa,
-        COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Informe social de seguimiento" THEN i.alumnoinforme_id END) AS inf_social,
-        COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Informe Mensual" THEN i.alumnoinforme_id END) AS inf_mensual,
-        COUNT(DISTINCT CASE WHEN (i.informecat_nombre IN ("Informe Diagnóstico", "Informe Semestral", "Informe Medio")) 
-            THEN i.alumnoinforme_id END) AS inf_diagnostico,
-        COUNT(DISTINCT CASE WHEN i.informecat_nombre = "PAC" THEN i.alumnoinforme_id END) AS pac,
-        COUNT(DISTINCT CASE WHEN i.informecat_nombre = "OTRO" THEN i.alumnoinforme_id END) AS otro,
-        COUNT(DISTINCT CASE WHEN i.informecat_nombre = "AA" THEN i.alumnoinforme_id END) AS aa,
-        COUNT(DISTINCT CASE WHEN i.informecat_nombre = "PPI / PI" THEN i.alumnoinforme_id END) AS ppi,
-        COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Informe Final" THEN i.alumnoinforme_id END) AS inf_final,
-        COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Conformidad familia" THEN i.alumnoinforme_id END) AS conf_familia,
-		    COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Informe escolar" THEN i.alumnoinforme_id END) AS inf_escolar,
-        COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Informe terapéutico ext." THEN i.alumnoinforme_id END) AS inf_ter_ext,
-        COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Plan de trabajo - Coordinacion" THEN i.alumnoinforme_id END) AS plan_coordi
+      CONCAT(c.coordi_apellido, ', ', c.coordi_nombre) AS nombre_coordi,
+      CONCAT(p.alumno_apellido, ', ', p.alumno_nombre) AS nombre_alumno,
+      p.alumno_dni,
+      COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Informe Inicial - ADMISIÓN" THEN i.alumnoinforme_id END) AS inf_admision,
+      COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Conformidad de PA" THEN i.alumnoinforme_id END) AS conf_pa,
+      COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Informe social de seguimiento" THEN i.alumnoinforme_id END) AS inf_social,
+      COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Informe Mensual" THEN i.alumnoinforme_id END) AS inf_mensual,
+      COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Informe Diagnóstico" THEN i.alumnoinforme_id END) AS inf_diagnostico,
+      COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Informe Medio" THEN i.alumnoinforme_id END) AS inf_medio,
+      COUNT(DISTINCT CASE WHEN i.informecat_nombre = "PAC" THEN i.alumnoinforme_id END) AS pac,
+      COUNT(DISTINCT CASE WHEN i.informecat_nombre = "OTRO" THEN i.alumnoinforme_id END) AS otro,
+      COUNT(DISTINCT CASE WHEN i.informecat_nombre = "AA" THEN i.alumnoinforme_id END) AS aa,
+      COUNT(DISTINCT CASE WHEN i.informecat_nombre = "PPI / PI" THEN i.alumnoinforme_id END) AS ppi,
+      COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Informe Final" THEN i.alumnoinforme_id END) AS inf_final,
+      COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Conformidad familia" THEN i.alumnoinforme_id END) AS conf_familia,
+      COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Informe escolar" THEN i.alumnoinforme_id END) AS inf_escolar,
+      COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Informe terapéutico ext." THEN i.alumnoinforme_id END) AS inf_ter_ext,
+      COUNT(DISTINCT CASE WHEN i.informecat_nombre = "Plan de trabajo - Coordinacion" THEN i.alumnoinforme_id END) AS plan_coordi
     FROM v_prestaciones p
     JOIN v_coordinadores c
         ON p.prestacion_coordi = c.coordi_id

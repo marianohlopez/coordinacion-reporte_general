@@ -47,7 +47,7 @@ def export_excel(data_resumen, data_sin_pa, data_informes, data_seguim, data_seg
     ws3 = wb.create_sheet(title="Detalle de informes")
 
     headers_informes = ["COORDINADORA", "ALUMNO", "DNI ALUMNO", "INF. ADMISIÓN", "CONF. PA", "INF_SOCIAL",
-                        "INF. MENSUAL", "INF. DIAGNÓSTICO", "PAC", "OTRO", "AA", "PPI", 
+                        "INF. MENSUAL", "INF. DIAGNÓSTICO", "INF. MEDIO", "PAC", "OTRO", "AA", "PPI", 
                         "INF. FINAL", "CONF. FLIA.", "INF. ESCOLAR", "INF. TER. EXT.", 
                         "PLAN TRAB. COORD."]
     
