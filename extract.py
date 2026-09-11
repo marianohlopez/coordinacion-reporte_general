@@ -24,7 +24,7 @@ def extract_general(cursor):
         prestacion_estado IN (0, 1)
         AND prestipo_nombre_corto != 'TERAPIAS'
         AND coordi_apellido IS NOT NULL
-        AND prestacion_anio = 2026
+        AND prestacion_anio IN (2026, 2027)
       GROUP BY coordi_nombre, coordi_apellido
     ),
     -- Informes (solo de la coordinadora asignada)
@@ -148,7 +148,7 @@ def extract_informes(cursor):
     WHERE
         p.prestipo_nombre_corto != 'TERAPIAS'
         AND p.prestacion_estado IN (0, 1)
-        AND p.prestacion_anio = 2026
+        AND p.prestacion_anio IN (2026, 2027)
     GROUP BY p.alumno_id, p.alumno_dni
     ORDER BY nombre_coordi;
     """
@@ -176,7 +176,7 @@ def extract_seguim(cursor):
       (p.prestacion_estado IN (0, 1) OR p.prestacion_estado IS NULL)
       AND s.segalum_rol_carga IN ('COORDI', 'EQUIPO_TECNICO')
       AND YEAR(s.segalum_fec_carga) = 2026 
-      AND (p.prestacion_anio = 2026 OR p.prestacion_anio IS NULL)
+      AND (p.prestacion_anio IN (2026, 2027) OR p.prestacion_anio IS NULL)
     ORDER BY usuario_carga_nombre
   """
   cursor.execute(query)
@@ -211,8 +211,8 @@ def extract_seguim_mes(cursor):
       ON s.segalum_alumno = a.alumno_id
     WHERE
       (p.prestacion_estado IN (0, 1) OR p.prestacion_estado IS NULL)
-      AND s.segalum_rol_carga IN ('COORDI', 'EQUIPO_TECNICO', 'SISTEMAS')
-      AND (p.prestacion_anio = 2026 OR p.prestacion_anio IS NULL)
+      AND s.segalum_rol_carga IN ('COORDI', 'EQUIPO_TECNICO')
+      AND (p.prestacion_anio IN (2026, 2027) OR p.prestacion_anio IS NULL)
       AND YEAR(s.segalum_fec_carga) = 2026
     GROUP BY
       p.prestacion_id,
