@@ -13,8 +13,8 @@ MAIL_DESTINATARIOS = os.getenv("MAIL_DESTINATARIOS")
 
 today = datetime.now()
 
-def export_excel(data_resumen, data_sin_pa, data_informes, data_seguim, data_seguim_mes, 
-                 data_prest, data_alt_baj):
+def export_excel(data_resumen, data_sin_pa, data_informes, data_informes_details, data_seguim, 
+                 data_seguim_mes, data_prest, data_alt_baj):
     wb = Workbook()
     ws = wb.active
     ws.title = "Resumen general"
@@ -44,12 +44,10 @@ def export_excel(data_resumen, data_sin_pa, data_informes, data_seguim, data_seg
         ws2.append(row)
 
     # Tercera hoja (informes)
-    ws3 = wb.create_sheet(title="Detalle de informes")
+    ws3 = wb.create_sheet(title="Informes")
 
-    headers_informes = ["COORDINADORA", "ALUMNO", "DNI ALUMNO", "INF. ADMISIÓN", "CONF. PA", "INF_SOCIAL",
-                        "INF. MENSUAL", "INF. DIAGNÓSTICO", "INF. MEDIO", "PAC", "OTRO", "AA", "PPI", 
-                        "INF. FINAL", "CONF. FLIA.", "INF. ESCOLAR", "INF. TER. EXT.", 
-                        "PLAN TRAB. COORD."]
+    headers_informes = ["USUARIO DE CARGA", "ALUMNO ID", "ALUMNO", "SECCION", "MES",
+                        "FECHA DE CARGA", "CATEG. INFORME"]
     
     ws3.append(headers_informes)
 
@@ -59,60 +57,76 @@ def export_excel(data_resumen, data_sin_pa, data_informes, data_seguim, data_seg
     for row in data_informes:
         ws3.append(row)
 
-    # Cuarta hoja (seguimientos_detalle)
-    ws4 = wb.create_sheet(title="Detalle de seguimientos")
+    # Cuarta hoja (informes_Detalles)
+    ws4 = wb.create_sheet(title="Detalle de informes")
 
-    headers_seguimientos = ["USUARIO DE CARGA", "ROL", "PRESTACION ID", "TIPO", "ALUMNO", 
-                            "MES", "FECHA DE CARGA", "CATEG. SEGUIMIENTO"]
+    headers_informes_details = ["COORDINADORA", "ALUMNO", "DNI ALUMNO", "INF. ADMISIÓN", "CONF. PA", "INF_SOCIAL",
+                        "INF. MENSUAL", "INF. DIAGNÓSTICO", "INF. MEDIO", "PAC", "OTRO", "AA", "PPI", 
+                        "INF. FINAL", "CONF. FLIA.", "INF. ESCOLAR", "INF. TER. EXT.", 
+                        "PLAN TRAB. COORD."]
     
-    ws4.append(headers_seguimientos)
+    ws4.append(headers_informes_details)
 
     for cell in ws4[1]:
       cell.font = Font(bold=True)
 
-    for row in data_seguim:
+    for row in data_informes_details:
         ws4.append(row)
 
-    # Quinta hoja (seguimientos_mes)
-    ws5 = wb.create_sheet(title="Seguimientos por mes")
+    # Quinta hoja (seguimientos_detalle)
+    ws5 = wb.create_sheet(title="Detalle de seguimientos")
+
+    headers_seguimientos = ["USUARIO DE CARGA", "ROL", "PRESTACION ID", "TIPO", "ALUMNO", 
+                            "MES", "FECHA DE CARGA", "CATEG. SEGUIMIENTO"]
+    
+    ws5.append(headers_seguimientos)
+
+    for cell in ws5[1]:
+      cell.font = Font(bold=True)
+
+    for row in data_seguim:
+      ws5.append(row)
+
+    # Sexta hoja (seguimientos_mes)
+    ws6 = wb.create_sheet(title="Seguimientos por mes")
 
     headers_seguimientos_mes = ["ALUMNO", "PRESTACION ID", "TIPO", "USUARIO DE CARGA", "ROL", "ENE", 
                                 "FEB", "MAR", "ABR", "MAY", "JUN", "JUL", "AGO", "SEP", "OCT", 
                                 "NOV", "DIC", "TOTAL ANUAL"]
     
-    ws5.append(headers_seguimientos_mes)
-
-    for cell in ws5[1]:
-      cell.font = Font(bold=True)
-
-    for row in data_seguim_mes:
-        ws5.append(row)
-
-    # sexta hoja (Ultimas prest. activadas)
-    ws6 = wb.create_sheet(title="Últimas prest. activadas")
-
-    headers_prest = ["PRESTACION ID", "ALUMNO", "FECHA DE ACT."]
-    
-    ws6.append(headers_prest)
+    ws6.append(headers_seguimientos_mes)
 
     for cell in ws6[1]:
       cell.font = Font(bold=True)
 
-    for row in data_prest:
-        ws6.append(row)
+    for row in data_seguim_mes:
+      ws6.append(row)
 
-    # septima hoja (Asignaciones y bajas)
-    ws7 = wb.create_sheet(title="Asignaciones y bajas")
+    # septima hoja (Ultimas prest. activadas)
+    ws7 = wb.create_sheet(title="Últimas prest. activadas")
 
-    headers_altas_bajas = ["AÑO", "MES", "ALTAS", "BAJAS"]
+    headers_prest = ["PRESTACION ID", "ALUMNO", "FECHA DE ACT."]
     
-    ws7.append(headers_altas_bajas)
+    ws7.append(headers_prest)
 
     for cell in ws7[1]:
       cell.font = Font(bold=True)
 
-    for row in data_alt_baj:
+    for row in data_prest:
       ws7.append(row)
+
+    # octava hoja (Asignaciones y bajas)
+    ws8 = wb.create_sheet(title="Asignaciones y bajas")
+
+    headers_altas_bajas = ["AÑO", "MES", "ALTAS", "BAJAS"]
+    
+    ws8.append(headers_altas_bajas)
+
+    for cell in ws8[1]:
+      cell.font = Font(bold=True)
+
+    for row in data_alt_baj:
+      ws8.append(row)
         
     nombre_archivo = f"reporte_coordinacion_{today.strftime('%Y-%m-%d')}.xlsx"
     wb.save(nombre_archivo)

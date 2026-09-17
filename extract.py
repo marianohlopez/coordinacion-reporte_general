@@ -118,6 +118,34 @@ def extract_prest_sin_pa(cursor):
 def extract_informes(cursor):
   query = """ 
     SELECT 
+      i.usuario,
+      i.alumno_id,
+      CONCAT(i.alumno_apellido, ', ', i.alumno_nombre) AS nombre_alumno,
+      i.alumnoinforme_anio AS seccion,
+      DATE_FORMAT(i.fec_carga, '%m/%Y') AS fec_carga_mes,
+      DATE_FORMAT(i.fec_carga, '%d/%m/%Y') AS fec_carga,
+      i.informecat_nombre
+    FROM v_prestaciones p
+    JOIN v_informes i
+      ON p.prestacion_alumno = i.alumno_id
+      AND (
+        i.alumnoinforme_anio IN ('2026', '2027')
+        OR i.informecat_nombre = 'Informe Inicial - ADMISIÓN'
+      )
+    WHERE
+      p.prestipo_nombre_corto != 'TERAPIAS'
+      AND p.prestacion_alumno != 522
+      AND p.prestacion_estado IN (0, 1)
+      AND p.prestacion_anio IN (2026, 2027)
+    GROUP BY i.alumnoinforme_id
+      ORDER BY nombre_alumno
+    """
+  cursor.execute(query)
+  return cursor.fetchall()
+
+def extract_informes_detail(cursor):
+  query = """ 
+    SELECT 
       CONCAT(c.coordi_apellido, ', ', c.coordi_nombre) AS nombre_coordi,
       CONCAT(p.alumno_apellido, ', ', p.alumno_nombre) AS nombre_alumno,
       p.alumno_dni,
@@ -142,7 +170,7 @@ def extract_informes(cursor):
     LEFT JOIN v_informes i 
         ON p.alumno_id = i.alumno_id 
         AND (
-            i.alumnoinforme_anio = '2026'
+            i.alumnoinforme_anio IN ('2026', '2027')
             OR i.informecat_nombre = "Informe Inicial - ADMISIÓN"
         )
     WHERE

@@ -2,7 +2,7 @@ name: Ejecutar coordinacion-resumen general
 
 on:
   schedule:
-    - cron: "42 6 * * 1"
+    - cron: "43 6 * * 1"
   workflow_dispatch:
 
 jobs:
